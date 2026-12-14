@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create and download local PDF expense reports with a visible processing queue.">
+  <title>Report Studio · Local PDF workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/" aria-label="Report Studio home"><span class="brand-icon" aria-hidden="true">▤</span> Report Studio</a><span class="local-badge"><span aria-hidden="true">●</span> Local workspace</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">FROM ROWS TO A READY-TO-SHARE PDF</p><h1>Your reports.<br><span>Without the busywork.</span></h1><p class="intro-copy">Add your expense rows, send them to the queue, and download a clear PDF when it is ready.</p></section>
+    <div class="workspace">
+      <section class="panel composer" aria-labelledby="create-heading">
+        <div class="panel-heading"><div><p class="eyebrow">01 · COMPOSE</p><h2 id="create-heading">Create a report</h2></div><button type="button" id="sample-button" class="button subtle">Use sample data</button></div>
+        <form id="report-form">
+          <label class="field">Report title<input id="report-title" name="title" required maxlength="120" placeholder="December expense report" autocomplete="off"></label>
+          <div class="rows-heading"><h3>Expense rows</h3><span id="row-count">0 of 500</span></div>
+          <p class="field-hint">USD amounts. Printable Latin characters, including Spanish accents.</p>
+          <div id="rows"></div>
+          <button type="button" id="add-row" class="button add-row">＋ Add another row</button>
+          <div class="form-bottom"><span>PDF · A4 · Up to 500 rows</span><button type="submit" id="submit-button" class="button primary">Generate PDF <span aria-hidden="true">↗</span></button></div>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+      <aside class="side-column">
+        <section class="workflow-note"><span class="note-icon" aria-hidden="true">↗</span><h2>Keep moving.<br>We will handle the PDF.</h2><p>Generation runs in the background. Your report moves from queued to running, then becomes available below.</p><div class="steps"><span>Queued</span><i aria-hidden="true">→</i><span>Running</span><i aria-hidden="true">→</i><span>Ready</span></div></section>
+        <section class="storage-note"><h3>A workspace on your machine</h3><p>Report history is stored in H2 and generated PDFs in your local data directory.</p><p class="muted">This portfolio demo uses one shared local workspace. Use synthetic data when demonstrating it.</p></section>
+      </aside>
+    </div>
+    <section class="panel history" aria-labelledby="history-heading"><div class="panel-heading"><div><p class="eyebrow">02 · DOWNLOAD</p><h2 id="history-heading">Recent reports</h2></div><button id="refresh-button" class="button subtle" type="button">Refresh</button></div><p class="field-hint">The latest 20 reports. Status refreshes automatically.</p><div id="jobs" class="jobs"><p class="empty-state">Loading your workspace…</p></div></section>
+  </main>
+  <footer><span>Report Studio</span><span>Java 21 · Spring Boot · OpenPDF</span></footer>
+</body>
+</html>
