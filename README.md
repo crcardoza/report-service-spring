@@ -1,10 +1,16 @@
 # Report Studio
 
-A local PDF report workspace built with Java 21, Spring Boot 4.2.0, H2, and OpenPDF 3.0.8. Submit expense rows, track asynchronous processing, and download a real PDF.
+**[Try Report Studio live ↗](https://reports.carlosrcardoza.uk/)** · [View portfolio](https://carlosrcardoza.uk/)
 
-**Status:** functional portfolio MVP, developed with AI assistance. Sample rows are synthetic. The default server is bound to `127.0.0.1`; this is a shared local workspace without user accounts.
+Generate PDF expense reports in the background with Java 21, Spring Boot 4.2.0, H2 and OpenPDF 3.0.8.
 
-## Features
+Select **Use sample data**, then **Generate PDF**. When the job shows **COMPLETED**, select **Download PDF** and check the **$69.80** total.
+
+The live demo accepts up to 25 rows per report. Use fictional data and download your PDF before your 30-minute session ends. The local version below supports up to 500 rows and keeps the report history on disk.
+
+This personal project was developed with AI assistance. The local server binds to `127.0.0.1` and uses one shared workspace without accounts.
+
+## Local application features
 
 - Browser interface for adding rows and loading synthetic sample data.
 - Validated JSON API: 1-500 rows, positive USD amounts, dates, category, and optional description.
