@@ -37,7 +37,7 @@ public class ReportService {
     public ReportJob submit(ReportRequest request) {
         ReportJob job = repository.create(request);
         try {
-            executor.execute(() -> worker.process(job.id()));
+            executor.execute(() -> worker.process(job.id(), "es".equals(request.language())));
         } catch (RejectedExecutionException exception) {
             repository.fail(job.id(), "Processing queue is full. Submit the report again later.");
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "Processing queue is full. Try again later.", job.id());

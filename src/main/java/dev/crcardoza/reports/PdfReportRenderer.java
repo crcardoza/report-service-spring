@@ -12,6 +12,10 @@ import java.util.List;
 @Component
 public class PdfReportRenderer {
     public void render(ReportJob job, List<ReportRow> rows, Path target) throws IOException {
+        render(job, rows, target, false);
+    }
+
+    public void render(ReportJob job, List<ReportRow> rows, Path target, boolean spanish) throws IOException {
         var document = new Document(PageSize.A4, 36, 36, 42, 42);
         try (var output = Files.newOutputStream(target)) {
             try {
@@ -20,13 +24,15 @@ public class PdfReportRenderer {
                 document.addAuthor("Report Studio");
                 document.open();
                 document.add(new Paragraph(job.title(), FontFactory.getFont(FontFactory.HELVETICA_BOLD, 18)));
-                document.add(new Paragraph("Created: " + job.createdAt()));
-                document.add(new Paragraph("Report: " + job.id()));
-                document.add(new Paragraph("Rows: " + rows.size() + " | Currency: USD"));
+                document.add(new Paragraph((spanish ? "Fecha de creación: " : "Created: ") + job.createdAt()));
+                document.add(new Paragraph((spanish ? "Informe: " : "Report: ") + job.id()));
+                document.add(new Paragraph((spanish ? "Filas: " : "Rows: ") + rows.size()
+                        + (spanish ? " | Moneda: USD" : " | Currency: USD")));
                 document.add(Chunk.NEWLINE);
                 var table = new PdfPTable(new float[]{2, 2.4f, 4.2f, 2});
                 table.setWidthPercentage(100);
-                for (String header : List.of("Date", "Category", "Description", "Amount (USD)")) {
+                for (String header : spanish ? List.of("Fecha", "Categoría", "Descripción", "Importe (USD)")
+                        : List.of("Date", "Category", "Description", "Amount (USD)")) {
                     table.addCell(new Phrase(header, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10)));
                 }
                 table.setHeaderRows(1);

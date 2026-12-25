@@ -2,6 +2,10 @@
 
 **[Try Report Studio live ↗](https://reports.carlosrcardoza.uk/)** · [View portfolio](https://carlosrcardoza.uk/)
 
+Choose **Español** before generating a report to get Spanish PDF headings. The API also accepts an optional `language` field (`en` by default, or `es`).
+
+Selecciona **Usar datos de ejemplo** y luego **Generar PDF**. El informe conserva tus textos y el idioma elegido al enviarlo.
+
 Generate PDF expense reports in the background with Java 21, Spring Boot 4.2.0, H2 and OpenPDF 3.0.8.
 
 Select **Use sample data**, then **Generate PDF**. When the job shows **COMPLETED**, select **Download PDF** and check the **$69.80** total.

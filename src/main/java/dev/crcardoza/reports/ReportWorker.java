@@ -26,6 +26,10 @@ public class ReportWorker {
     }
 
     public void process(UUID id) {
+        process(id, false);
+    }
+
+    public void process(UUID id, boolean spanish) {
         if (!repository.markRunning(id)) {
             return;
         }
@@ -33,7 +37,8 @@ public class ReportWorker {
         Path output = file(id);
         try {
             ReportJob job = repository.find(id).orElseThrow();
-            renderer.render(job, repository.rows(id), temporary);
+            if (spanish) renderer.render(job, repository.rows(id), temporary, true);
+            else renderer.render(job, repository.rows(id), temporary);
             Files.move(temporary, output, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
             repository.complete(id);
         } catch (Exception exception) {

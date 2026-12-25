@@ -16,6 +16,20 @@ import static org.junit.jupiter.api.Assertions.*;
 class PdfReportRendererTest {
     @TempDir Path directory;
 
+    @Test void spanishReportPreservesUserContent() throws Exception {
+        var job = new ReportJob(UUID.randomUUID(), "My report", ReportStatus.RUNNING, 1,
+                new BigDecimal("8.30"), Instant.now(), Instant.now(), null);
+        var rows = List.of(new ReportRow(LocalDate.now(), "Food", job.total(), "Café"));
+        Path pdf = directory.resolve("informe.pdf");
+        new PdfReportRenderer().render(job, rows, pdf, true);
+        try (var reader = new PdfReader(Files.readAllBytes(pdf))) {
+            String text = new PdfTextExtractor(reader).getTextFromPage(1);
+            for (String word : List.of("Moneda", "Categoría", "Descripción", "Food", "Café", "8.30")) {
+                assertTrue(text.contains(word), text);
+            }
+        }
+    }
+
     @Test void createsARealPdfWithRowsAndExactTotal() throws Exception {
         var job = new ReportJob(UUID.randomUUID(), "Expense report", ReportStatus.RUNNING, 2,
                 new BigDecimal("35.30"), Instant.parse("2026-12-14T12:00:00Z"), Instant.now(), null);
