@@ -7,3 +7,19 @@ button.lang-toggle:focus-visible{outline:3px solid #497dd8;outline-offset:3px}
 .site-header{gap:14px}.local-badge{margin-left:auto}
 @media(max-width:600px){.site-header .local-badge{display:none}.panel-heading,.form-bottom{flex-wrap:wrap;gap:12px}.site-header .brand{font-size:17px}.site-header button.lang-toggle{padding:7px 10px}}
 @media(max-width:360px){.site-header{padding:0 12px;gap:4px}.site-header button.lang-toggle svg{display:none}}
+
+:root{--control-ink:#164d77}
+/* Native fallback preserves keyboard navigation and the mobile system picker. */
+select,input:is([type=date],[type=datetime-local],[type=month]){min-height:44px;border-radius:12px;accent-color:var(--control-ink);cursor:pointer}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--control-ink);outline-offset:3px}
+input::-webkit-calendar-picker-indicator{background-color:color-mix(in srgb,var(--control-ink) 12%,white);padding:5px;border-radius:7px;cursor:pointer}
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select{align-items:center;gap:10px}
+ select::picker-icon{color:var(--control-ink)}
+ select::picker(select){background:white;color:#173041;border:1px solid #c8d5df;border-radius:14px;padding:5px;margin-block:5px;box-shadow:0 12px 30px #0f243629;max-height:min(50dvh,360px)}
+ option{min-height:44px;padding:8px 12px;border-radius:9px}
+ option:checked{background:color-mix(in srgb,var(--control-ink) 10%,white);color:var(--control-ink);font-weight:650}
+ option:is(:hover,:focus-visible){background:var(--control-ink);color:white}
+}
+
