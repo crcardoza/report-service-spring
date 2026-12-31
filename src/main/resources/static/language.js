@@ -2,6 +2,7 @@
 // keeping visitor input, URLs and saved data out of the dictionary.
 (() => {
   const translations = {
+    "Portfolio": "Portafolio",
     "Create and download local PDF expense reports with a visible processing queue.": "Crea y descarga informes de gastos en PDF y sigue su progreso en la cola.",
     "Report Studio · Local PDF workspace": "Report Studio · Informes PDF locales",
     "Report Studio home": "Inicio de Report Studio",
